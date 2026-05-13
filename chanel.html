@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chanel - Aura by Griss</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <h1><i class="fas fa-spa"></i> Aura by Griss</h1>
+            <div class="nav-right">
+                <nav>
+                    <ul>
+                        <li><a href="index.html#inicio"><i class="fas fa-home"></i> Inicio</a></li>
+                        <li><a href="dior.html">Dior</a></li>
+                        <li><a href="chanel.html">Chanel</a></li>
+                        <li><a href="victoria.html">Victoria Secret</a></li>
+                        <li><a href="yara.html">Yara</a></li>
+                        <li><a href="index.html#contacto"><i class="fas fa-envelope"></i> Contacto</a></li>
+                    </ul>
+                </nav>
+                <a href="carrito.html" class="cart-icon"><i class="fas fa-shopping-cart"></i> <span class="cart-count">0</span></a>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section class="brand-section">
+            <div class="container">
+                <h2>Chanel</h2>
+                <p>Encuentra el estilo clásico y refinado de Chanel a través de imágenes únicas.</p>
+                <div class="brand-card">
+                    <img src="imagenes/CHANELL.jpg" alt="Chanel">
+                    <img src="imagenes/CHANNEL 3.jpg" alt="Chanel 3">
+                    <img src="imagenes/CHANNEL2.jpg" alt="Chanel 2">
+                </div>
+                
+                <div class="products-grid">
+                    <div class="product-card">
+                        <div class="product-image"><i class="fas fa-bottle-water"></i></div>
+                        <h3>Chanel Nº 5</h3>
+                        <p class="brand">Chanel</p>
+                        <p class="price">$99.99</p>
+                        <button class="add-to-cart" data-product-id="chanel-5"><i class="fas fa-shopping-cart"></i> Agregar al Carrito</button>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image"><i class="fas fa-bottle-water"></i></div>
+                        <h3>Coco Chanel</h3>
+                        <p class="brand">Chanel</p>
+                        <p class="price">$94.99</p>
+                        <button class="add-to-cart" data-product-id="chanel-coco"><i class="fas fa-shopping-cart"></i> Agregar al Carrito</button>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image"><i class="fas fa-bottle-water"></i></div>
+                        <h3>Chance Chanel</h3>
+                        <p class="brand">Chanel</p>
+                        <p class="price">$89.99</p>
+                        <button class="add-to-cart" data-product-id="chanel-chance"><i class="fas fa-shopping-cart"></i> Agregar al Carrito</button>
+                    </div>
+                </div>
+                <a href="carrito.html" class="shop-btn">Ver Carrito</a>
+            </div>
+        </section>
+    </main>
+
+    <script src="cart.js"></script>
+</body>
+</html>

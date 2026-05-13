@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito de Compras - Aura by Griss</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <h1><i class="fas fa-spa"></i> Aura by Griss</h1>
+            <div class="nav-right">
+                <nav>
+                    <ul>
+                        <li><a href="index.html#inicio"><i class="fas fa-home"></i> Inicio</a></li>
+                        <li><a href="dior.html">Dior</a></li>
+                        <li><a href="chanel.html">Chanel</a></li>
+                        <li><a href="victoria.html">Victoria Secret</a></li>
+                        <li><a href="yara.html">Yara</a></li>
+                        <li><a href="index.html#contacto"><i class="fas fa-envelope"></i> Contacto</a></li>
+                    </ul>
+                </nav>
+                <a href="carrito.html" class="cart-icon"><i class="fas fa-shopping-cart"></i> <span class="cart-count">0</span></a>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section class="cart-section">
+            <div class="container">
+                <h2>Tu Carrito de Compras</h2>
+                
+                <div id="cartContainer" class="cart-container">
+                    <!-- El carrito se genera con JavaScript -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Aura by Griss. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="cart.js"></script>
+    <script>
+        function renderFullCart() {
+            const container = document.getElementById('cartContainer');
+            
+            if (window.cart.cart.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-shopping-cart"></i>
+                        <p>Tu carrito está vacío</p>
+                        <a href="index.html" class="shop-btn">Continuar Comprando</a>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '<div class="cart-items-full">';
+            
+            window.cart.cart.forEach(item => {
+                html += `
+                    <div class="cart-item-full">
+                        <div class="item-image">
+                            <i class="fas fa-bottle-water"></i>
+                        </div>
+                        <div class="item-details">
+                            <h3>${item.name}</h3>
+                            <p class="brand">${item.brand}</p>
+                            <p class="price">$${item.price.toFixed(2)}</p>
+                        </div>
+                        <div class="item-quantity-full">
+                            <label>Cantidad:</label>
+                            <div class="quantity-control">
+                                <button onclick="window.cart.updateQuantity('${item.id}', ${item.quantity - 1})">-</button>
+                                <input type="number" min="1" value="${item.quantity}" onchange="window.cart.updateQuantity('${item.id}', this.value); renderFullCart();">
+                                <button onclick="window.cart.updateQuantity('${item.id}', ${item.quantity + 1})">+</button>
+                            </div>
+                        </div>
+                        <div class="item-subtotal">
+                            <p>Subtotal</p>
+                            <p class="price">$${(item.price * item.quantity).toFixed(2)}</p>
+                        </div>
+                        <button class="remove-btn-full" onclick="window.cart.removeFromCart('${item.id}'); renderFullCart();">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+            });
+
+            html += '</div>';
+
+            // Resumen
+            html += `
+                <div class="cart-summary-full">
+                    <div class="summary-box">
+                        <h3>Resumen del Pedido</h3>
+                        <div class="summary-item">
+                            <span>Subtotal:</span>
+                            <span>$${window.cart.getTotal().toFixed(2)}</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Envío:</span>
+                            <span>Gratis</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Impuestos:</span>
+                            <span>$${(window.cart.getTotal() * 0.1).toFixed(2)}</span>
+                        </div>
+                        <div class="summary-total">
+                            <span>Total:</span>
+                            <span>$${(window.cart.getTotal() * 1.1).toFixed(2)}</span>
+                        </div>
+                        <button class="checkout-btn" onclick="window.cart.checkout()">Proceder al Pago</button>
+                        <a href="index.html" class="continue-shopping">Continuar Comprando</a>
+                    </div>
+                </div>
+            `;
+
+            container.innerHTML = html;
+        }
+
+        document.addEventListener('DOMContentLoaded', renderFullCart);
+    </script>
+</body>
+</html>
